@@ -52,4 +52,34 @@
 
 
 #                                                                  OOPS                        .   
+# CLASSES 
+# normal class
+class car:
+    def __init__(self , brand , name):
+        self.__brand = brand
+        self.name= name
+    def Petrolcar(self):
+        return f"car brand is { self.__brand} and name is {self.name}"
+    def fuel(self): #polymorphism 
+        return "this is petrol car "
 
+
+# EV car class inheritence 
+# inheritence 
+class Ev(car):
+    def __init__(self, brand, name, price):
+        self.price = price
+        super().__init__(brand, name) # use for , cal lthe already created proeprties 
+    def fuel(self):#polymorphism 
+        return "this is Electric car "
+
+
+
+# object
+petrolcars = car("BMW" , "M5")
+evcars=Ev("BMW" , "i8" , 20000000)
+
+print(petrolcars.fuel())
+print(evcars.fuel())
+        
+# encapsulation - packing a whole bock of code for no acces to other classes PRIVATE GETTER SETTER 
