@@ -1,5 +1,6 @@
 class Solution:
     def fourSum(self, nums: list[int], target: int) -> list[list[int]]:
+        nums.sort()
         res = []
         n = len(nums)
         # Apna logic yahan likhein
@@ -17,16 +18,12 @@ class Solution:
                     elif sum > target:
                         right-=1
                     else :
-                        res.append([nums[i]+nums[j]+nums[left]+nums[right]])
-
-
-
-
-
-            
-
-
-        return nums
+                        addinlist=[nums[i],nums[j],nums[left],nums[right]]
+                        if addinlist not in res:
+                            res.append(addinlist)
+                        left+=1
+                        right-=1
+        return res
 
 
 if __name__ == "__main__":
